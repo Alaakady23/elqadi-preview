@@ -8,7 +8,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#050f0b">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="logo-mark-160.png">
 <link rel="preload" href="fonts/cairo-800-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=6">
 <script>document.documentElement.className+=' js';</script>
@@ -20,7 +21,7 @@
 <header class="head" id="head">
   <div class="wrap head-in">
     <a class="brand" href="#top">
-      <img src="logo.svg" alt="القاضي للبرمجيات" width="40" height="40">
+      <img src="logo-mark-160.png" alt="القاضي للبرمجيات" width="40" height="40">
       <span><b>القاضي للبرمجيات</b><span>شغلك معانا أسهل</span></span>
     </a>
     <nav class="nav" aria-label="أقسام الموقع">
@@ -38,7 +39,7 @@
 
 <main id="top">
   <section class="hero">
-    <div class="hero-bg" aria-hidden="true"><span class="orb orb-1"></span><span class="orb orb-2"></span><img class="hero-art" src="hero-art.svg" alt="" width="900" height="720" loading="eager" decoding="async"></div>
+    <div class="hero-bg" aria-hidden="true"><span class="orb orb-1"></span><span class="orb orb-2"></span></div>
     <div class="wrap hero-in">
       <div class="hero-copy">
         <span class="hero-badge"><i></i> أنظمة إدارة للمحلات والمخازن · نستقبل طلباتكم</span>
@@ -60,8 +61,18 @@
         </div>
       </div>
       <div class="hero-visual">
-        <div class="mock" aria-hidden="true">
-          <div class="mock-bar">
+        <div class="stage">
+          <div class="scene">
+            <canvas class="scene-cv" id="sceneCv" aria-hidden="true"></canvas>
+            <div class="scene-brand">
+              <span class="mark"><img src="logo-mark.png" alt="شعار القاضي للبرمجيات" width="150" height="150"></span>
+              <strong>القاضي للبرمجيات</strong>
+              <em>أنظمة إدارة للمحلات والشركات</em>
+            </div>
+            <div class="scene-chip" aria-hidden="true"><span>فاتورة بيع · محل موبايلات</span><b>1,740</b></div>
+          </div>
+          <div class="mock" aria-hidden="true">
+            <div class="mock-bar">
             <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
             <span class="mock-title">فاتورة بيع · محل موبايلات</span>
           </div>
@@ -70,6 +81,7 @@
           <div class="mock-row"><b>صيانة جهاز</b><span>1 × 250</span></div>
           <div class="mock-total"><span>الإجمالي</span><b>1,740</b></div>
           <div class="mock-note">نموذج من برنامج القاضي لإدارة محل الموبيلات</div>
+          </div>
         </div>
       </div>
     </div>
@@ -263,7 +275,7 @@
   <div class="wrap foot-in">
     <div>
       <div class="foot-brand">
-        <img src="logo.svg" alt="" width="42" height="42">
+        <img src="logo-mark-160.png" alt="" width="42" height="42">
         <span><b>القاضي للبرمجيات</b><span>شغلك معانا أسهل</span></span>
       </div>
       <p class="desc">برامج إدارة للمحلات والشركات: كاشير ومخزون وحسابات، وأنظمة تُبنى خصيصًا حسب طريقة عمل كل نشاط. نسخة تجريبية وتدريب ودعم مباشر.</p>
@@ -453,6 +465,103 @@
     items.forEach(function(el){io.observe(el);});
     setTimeout(function(){ items.forEach(function(el){el.classList.add('in');}); },1800);
   }
+})();
+</script>
+<script>
+(function(){
+  var cv=document.getElementById('sceneCv'); if(!cv||!cv.getContext) return;
+  var ctx=cv.getContext('2d');
+  var scene=cv.parentElement;
+  var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var W=0,H=0,DPR=1,raf=0,visible=true,t=0,last=0;
+  var GOLD='240,200,126', GREEN='95,211,154';
+
+  var dots=[];
+  (function(){
+    var LAYERS=17;
+    for(var k=0;k<LAYERS;k++){
+      var f=k/(LAYERS-1);
+      var rad=Math.pow(1-f,1.8)*1.0+0.03;
+      var y=(f-0.42)*1.3;
+      var n=Math.max(4,Math.round(rad*34));
+      for(var i=0;i<n;i++){
+        var a=i/n*Math.PI*2 + k*0.23;
+        dots.push({x:Math.cos(a)*rad,y:y,z:Math.sin(a)*rad,g:(i%9===0)});
+      }
+    }
+  })();
+  var dust=[];
+  for(var i=0;i<60;i++){
+    dust.push({x:Math.random(),y:Math.random(),r:0.4+Math.random()*1.2,v:0.008+Math.random()*0.02,g:Math.random()<0.22});
+  }
+
+  function size(){
+    var r=scene.getBoundingClientRect();
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    W=Math.max(1,Math.round(r.width)); H=Math.max(1,Math.round(r.height));
+    cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+
+  function frame(now){
+    raf=0;
+    if(!last) last=now;
+    var dt=Math.min(64,now-last)/1000; last=now;
+    if(!mq.matches) t+=dt;
+    var mob=W<620; var cx=W/2, cy=H*(mob?0.80:0.69), s=Math.min(W,H)*(mob?0.36:0.41);
+    var ang=t*0.15, ca=Math.cos(ang), sa=Math.sin(ang);
+    ctx.clearRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter';
+
+    for(var i=0;i<dust.length;i++){
+      var d=dust[i];
+      if(!mq.matches){ d.y-=d.v*dt; if(d.y<-0.05) d.y=1.05; }
+      ctx.beginPath(); ctx.arc(d.x*W, d.y*H, d.r, 0, 6.283);
+      ctx.fillStyle='rgba('+(d.g?GREEN:GOLD)+','+(0.08+0.18*(1-d.y)).toFixed(3)+')';
+      ctx.fill();
+    }
+
+    for(var j=0;j<dots.length;j++){
+      var p=dots[j];
+      var X=p.x*ca-p.z*sa, Z=p.x*sa+p.z*ca;
+      var persp=2.6/(2.6+Z*0.85);
+      var sx=cx+X*s*persp;
+      var sy=cy+(p.y+0.42)*s*persp*0.9;
+      ctx.beginPath(); ctx.arc(sx,sy,(1.0+1.6*persp),0,6.283);
+      ctx.fillStyle='rgba('+(p.g?GREEN:GOLD)+','+(0.10+0.50*persp).toFixed(3)+')';
+      ctx.fill();
+    }
+
+    ctx.globalCompositeOperation='source-over';
+    ctx.beginPath(); ctx.ellipse(cx,cy+s*0.44,s*1.02,s*0.26,0,0,6.283);
+    ctx.strokeStyle='rgba('+GOLD+',.15)'; ctx.lineWidth=1; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx,cy+s*0.44,s*1.28,s*0.33,0,0,6.283);
+    ctx.strokeStyle='rgba('+GREEN+',.10)'; ctx.lineWidth=1; ctx.stroke();
+
+    if(visible && !mq.matches) raf=requestAnimationFrame(frame);
+  }
+
+  function start(){ if(!raf) raf=requestAnimationFrame(frame); }
+  function stop(){ if(raf){ cancelAnimationFrame(raf); raf=0; } }
+
+  size();
+  frame(performance.now());
+  window.addEventListener('resize',function(){ size(); frame(performance.now()); },{passive:true});
+  if(mq.addEventListener){
+    mq.addEventListener('change',function(){
+      if(mq.matches){ stop(); frame(performance.now()); }
+      else { last=0; start(); }
+    });
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      visible=es[0].isIntersecting;
+      if(visible && !mq.matches) start(); else stop();
+    },{threshold:0.05}).observe(scene);
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden) stop(); else if(visible && !mq.matches) start();
+  });
 })();
 </script>
 </body>
