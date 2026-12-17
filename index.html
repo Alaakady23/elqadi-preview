@@ -361,6 +361,15 @@
     });
   });
 
+  // hide fab near the contact card / footer
+  var contact=document.getElementById('contact');
+  if(contact && 'IntersectionObserver' in window){
+    var io2=new IntersectionObserver(function(es){
+      es.forEach(function(e){ fab.classList.toggle('hide', e.isIntersecting); });
+    },{rootMargin:'0px 0px -20% 0px'});
+    io2.observe(contact);
+  }
+
   // reveal
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var items=document.querySelectorAll('.reveal');
