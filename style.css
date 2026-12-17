@@ -181,7 +181,7 @@ ul{margin:0;padding:0;list-style:none}
 .contact-cta .btn{width:100%}
 
 /* footer */
-footer{background:var(--g900);color:#b9cdc2;padding:clamp(34px,8vw,56px) 0 26px}
+footer{background:var(--g900);color:#b9cdc2;padding:clamp(34px,8vw,56px) 0 88px}
 .foot{display:grid;gap:26px}
 .foot-brand{display:flex;align-items:center;gap:11px}
 .foot-brand img{width:36px;height:36px}
@@ -200,6 +200,7 @@ footer{background:var(--g900);color:#b9cdc2;padding:clamp(34px,8vw,56px) 0 26px}
   transition:opacity .3s var(--ease),transform .3s var(--ease),background .2s var(--ease)}
 .fab svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .fab.show{opacity:1;transform:none;pointer-events:auto}
+.fab.hide{opacity:0;transform:translateY(14px);pointer-events:none}
 .fab:hover{background:var(--g700)}
 
 /* menu sheet */
