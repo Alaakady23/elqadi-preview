@@ -1,5 +1,5 @@
 
-@import url("fonts.css?v=5");
+@import url("fonts.css?v=6");
 
 *,*::before,*::after{box-sizing:border-box}
 :root{
@@ -87,6 +87,19 @@ button{font-family:inherit}
   background-size:68px 68px;
   -webkit-mask-image:radial-gradient(circle at 70% 12%,#000,transparent 68%);
   mask-image:radial-gradient(circle at 70% 12%,#000,transparent 68%)}
+.hero-art{position:absolute;z-index:-1;left:0;right:auto;top:50%;transform:translateY(-50%);
+  width:min(58vw,820px);pointer-events:none;user-select:none;opacity:.9;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 72%,transparent 100%),
+    linear-gradient(90deg,#000 0,#000 68%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+  mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 72%,transparent 100%),
+    linear-gradient(90deg,#000 0,#000 68%,transparent 100%)}
+@media (max-width:899px){
+  .hero-art{left:50%;right:auto;top:20%;transform:translateX(-50%);
+    width:186vw;max-width:none;opacity:.26;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 58%,transparent 92%);
+    mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 58%,transparent 92%)}
+}
 .orb{position:absolute;border-radius:50%;filter:blur(52px);opacity:.5;animation:drift 22s ease-in-out infinite alternate}
 .orb-1{width:320px;height:320px;top:-90px;inset-inline-end:-80px;
   background:radial-gradient(circle,rgba(217,164,74,.55),transparent 68%)}
