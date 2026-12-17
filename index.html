@@ -320,7 +320,9 @@
   var onScroll=function(){
     var y=window.scrollY||0;
     head.classList.toggle('stuck', y>6);
-    fab.classList.toggle('show', y>520);
+    var doc=document.documentElement;
+    var nearBottom=(window.innerHeight+y)>(doc.scrollHeight-460);
+    fab.classList.toggle('show', y>520 && !nearBottom);
   };
   onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
 
@@ -360,15 +362,6 @@
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){});}
     });
   });
-
-  // hide fab near the contact card / footer
-  var contact=document.getElementById('contact');
-  if(contact && 'IntersectionObserver' in window){
-    var io2=new IntersectionObserver(function(es){
-      es.forEach(function(e){ fab.classList.toggle('hide', e.isIntersecting); });
-    },{rootMargin:'0px 0px -20% 0px'});
-    io2.observe(contact);
-  }
 
   // reveal
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
